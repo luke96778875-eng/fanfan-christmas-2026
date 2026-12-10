@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>翻翻的圣诞夜 · For 成景林 | 2026 Merry Christmas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet" />
+      <link rel="stylesheet" href="styles.css?v=7" />
+</head>
+<body>
+  <!-- Layered Falling Snow & Golden Bokeh Canvas -->
+  <canvas id="snowCanvas" aria-hidden="true"></canvas>
+
+  <!-- Opening Gift Curtain (Wax Seal Envelope) -->
+  <div id="openingCurtain" class="opening-curtain" role="dialog" aria-label="圣诞礼物启封">
+    <div class="curtain-glow"></div>
+    <div class="envelope-card">
+      <div class="envelope-ribbon-h"></div>
+      <div class="envelope-ribbon-v"></div>
+      <div class="envelope-inner">
+        <p class="envelope-en">MERRY CHRISTMAS 2026</p>
+        <h1 class="envelope-title">给最爱的 <span>成景林</span></h1>
+        <p class="envelope-nick">—— 致我的翻翻 ——</p>
+        <p class="envelope-sub">
+          从 2026 年立秋的风，到这个冬天的初雪<br />
+          把我们一起走过的每一帧温柔，都悄悄装进了这份圣诞礼物里
+        </p>
+        <form id="passcodeForm" class="passcode-form" autocomplete="off">
+          <div class="passcode-input-wrap">
+            <span class="passcode-lock-icon">🔒</span>
+            <input id="passcodeInput" type="password" maxlength="20" placeholder="输入专属暗号（小名或纪念日）" aria-label="专属暗号" />
+          </div>
+          <p id="passcodeError" class="passcode-error" aria-live="polite"></p>
+          <button id="openGiftBtn" class="wax-seal-btn" type="submit">
+            <span class="wax-icon">❄</span>
+            <span class="wax-label">验证暗号 · 拆开圣诞礼物</span>
+          </button>
+        </form>
+        <p class="envelope-hint">仅限翻翻本人开启 · 提示：你的小名 或 纪念日四位数字</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Glass Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a href="#hero" class="brand">
+        <span class="brand-star">✦</span>
+        <span>翻翻的圣诞夜</span>
+      </a>
+      <nav class="main-nav" aria-label="主导航">
+        <a href="#hero">时光圣诞树</a>
+        <a href="#particleTreeSection">手势圣诞树</a>
+        <a href="#polaroids">拍立得墙</a>
+        <a href="#cinema">心动放映厅</a>
+        <a href="#gallery">冬日胶片</a>
+        <a href="#letter">圣诞情书</a>
+        <a href="#wishes">许愿星</a>
+      </nav>
+      <div class="header-actions">
+        <button id="musicToggleBtn" class="pill-btn" type="button" title="播放/暂停音乐">
+          <span id="musicIcon">♪</span>
+          <span id="musicLabel" class="hide-sm">八音盒</span>
+        </button>
+        <button id="nextTrackBtn" class="icon-btn" type="button" title="切换下一首">⏭</button>
+        <button id="musicDrawerBtn" class="pill-btn" type="button" title="打开音乐库与自定义音乐">
+          <span>🎵</span>
+          <span class="hide-sm">歌单/自定义</span>
+        </button>
+        <button id="snowToggleBtn" class="icon-btn" type="button" title="切换飘雪密度">❄</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Section 1: Hero + Live Anniversary Counter + Interactive Christmas Tree -->
+    <section id="hero" class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="festive-badge">
+            <span class="pulse-dot"></span>
+            <span id="christmasBadgeText">2026 · 我们的第一个圣诞节</span>
+          </div>
+          <p class="hero-script">Merry Christmas, My Dearest</p>
+          <h1 class="hero-title">
+            圣诞快乐，<span class="gold-text">翻翻</span>
+            <span class="hero-fullname">TO CHENG JINGLIN · 成景林</span>
+          </h1>
+          <p class="hero-desc">
+            立秋那天起，四季有了偏爱的理由。秋天收集了温柔的晚风，冬天想和你一起把圣诞树的灯全部点亮。
+            这里珍藏着我们的 <strong id="statPhotos">388</strong> 张照片与 <strong id="statVideos">79</strong> 段视频，
+            每一帧都是我想留住的瞬间。
+          </p>
+
+          <!-- Live Anniversary Counter since 2026年立秋 (2026-08-07) -->
+          <div class="love-timer-card">
+            <div class="timer-header">
+              <span>🍂 自 2026年立秋（08.07）起，我们已经相伴</span>
+            </div>
+            <div class="timer-grid" id="loveTimer">
+              <div class="timer-unit"><span id="tDays">--</span><small>天</small></div>
+              <div class="timer-sep">:</div>
+              <div class="timer-unit"><span id="tHours">--</span><small>小时</small></div>
+              <div class="timer-sep">:</div>
+              <div class="timer-unit"><span id="tMins">--</span><small>分钟</small></div>
+              <div class="timer-sep">:</div>
+              <div class="timer-unit"><span id="tSecs">--</span><small>秒</small></div>
+            </div>
+          </div>
+
+          <div class="hero-cta-row">
+            <button id="blindBoxBtn" class="btn-gold" type="button">
+              🎁 随机抽一张回忆盲盒
+            </button>
+            <a href="#letter" class="btn-outline">
+              💌 拆开给翻翻的情书
+            </a>
+          </div>
+        </div>
+
+        <!-- Interactive Glowing Christmas Tree -->
+        <div class="hero-tree-wrap">
+          <div class="tree-stage" id="treeStage" aria-label="互动圣诞树，点击彩球查看回忆照片">
+            <div class="tree-aura"></div>
+            <div class="tree-star" id="treeStar" title="点亮圣诞星">★</div>
+
+            <!-- Stylized Layered Pine Tree SVG -->
+            <svg class="tree-svg" viewBox="0 0 360 440" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="pine1" x1="180" y1="30" x2="180" y2="390" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#2d6a4f"/>
+                  <stop offset="55%" stop-color="#1b4332"/>
+                  <stop offset="100%" stop-color="#0f291e"/>
+                </linearGradient>
+                <linearGradient id="goldRibbon" x1="60" y1="100" x2="300" y2="360" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#ffe8a3" stop-opacity="0.9"/>
+                  <stop offset="50%" stop-color="#f4c97a" stop-opacity="0.5"/>
+                  <stop offset="100%" stop-color="#ffe8a3" stop-opacity="0.9"/>
+                </linearGradient>
+              </defs>
+              <!-- Trunk -->
+              <rect x="160" y="370" width="40" height="52" rx="6" fill="#4a2c1d"/>
+              <!-- Snow base -->
+              <ellipse cx="180" cy="422" rx="110" ry="14" fill="rgba(255,250,240,0.16)"/>
+              <!-- Pine Layers -->
+              <path d="M180 42 L105 160 L142 154 L76 266 L124 256 L46 378 L314 378 L236 256 L284 266 L218 154 L255 160 Z" fill="url(#pine1)" stroke="rgba(244,201,122,0.28)" stroke-width="1.5"/>
+              <!-- Golden Garland Ribbons -->
+              <path d="M132 130 Q185 158 232 138" stroke="url(#goldRibbon)" stroke-width="3" stroke-linecap="round" fill="none"/>
+              <path d="M98 228 Q182 268 265 234" stroke="url(#goldRibbon)" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+              <path d="M68 332 Q180 374 294 334" stroke="url(#goldRibbon)" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+            </svg>
+
+            <!-- Interactive Ornament Baubles (populated by JS) -->
+            <div class="tree-ornaments" id="treeOrnaments"></div>
+            <p class="tree-hint">✨ 点击圣诞树上的彩球，摘下一颗我们的回忆</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1.5: 3D Particle Christmas Tree + Webcam Hand-Gesture Polaroid Lottery -->
+    <section id="particleTreeSection" class="section pt-section">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-en">GESTURE PARTICLE CHRISTMAS TREE</p>
+          <h2 class="section-title">星尘圣诞树 · 手势抽拍立得</h2>
+          <p class="section-sub">
+            把我们的拍立得挂进 3D 粒子圣诞树里 · 开启摄像头隔空互动：<strong>无手慢转</strong> · <strong>🖐 张开手极速抽奖</strong> · <strong>✊ 握紧拳头随机抽一张</strong>
+          </p>
+        </div>
+
+        <div class="pt-stage-box">
+          <!-- Top Gesture Status HUD -->
+          <div class="pt-hud">
+            <div class="pt-status-badge" id="ptStatusBadge" data-mode="none">
+              <span class="pt-status-dot"></span>
+              <span id="ptStatusText">✨ 默认慢速旋转 · 开启摄像头或用下方按钮体验抽奖</span>
+            </div>
+            <div class="pt-legend">
+              <span>🖐 张开手：极速旋转</span>
+              <span>✊ 握拳：抽一张拍立得</span>
+            </div>
+          </div>
+
+          <!-- 3D Particle Tree Stage -->
+          <div class="pt-stage" id="ptStage">
+            <canvas id="particleTreeCanvas"></canvas>
+
+            <!-- Mirrored PiP Webcam + Hand Skeleton Overlay -->
+            <div class="pt-pip hidden" id="ptPipWrap">
+              <video id="ptCamVideo" playsinline muted></video>
+              <canvas id="ptCamOverlay" width="200" height="150"></canvas>
+              <span class="pt-pip-tag">手势识别中</span>
+            </div>
+
+            <!-- Drawn Polaroid Fly-Out Reveal Overlay -->
+            <div class="pt-reveal hidden" id="ptRevealOverlay" role="dialog" aria-label="抽中的拍立得回忆">
+              <div class="pt-reveal-card">
+                <button id="ptRevealClose" class="pt-reveal-close" type="button" aria-label="关闭">✕</button>
+                <div class="pt-reveal-photo">
+                  <img id="ptRevealImg" src="" alt="抽中的拍立得" />
+                </div>
+                <p class="pt-reveal-caption" id="ptRevealCaption"></p>
+                <div class="pt-reveal-actions">
+                  <button id="ptRevealZoom" class="mini-btn" type="button">🔍 放大看原图</button>
+                  <button id="ptRevealAgain" class="mini-btn" type="button">🎲 再抽一张</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Interactive Controls -->
+          <div class="pt-controls">
+            <button id="ptCamBtn" class="btn-gold" type="button">📷 开启摄像头手势</button>
+            <button id="ptSpinBtn" class="btn-outline" type="button">🖐 按住模拟张开手加速</button>
+            <button id="ptDrawBtn" class="btn-soft" type="button">✊ 模拟握拳抽一张</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Starlight Polaroid Wall -->
+    <section id="polaroids" class="section">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-en">STARLIGHT POLAROIDS</p>
+          <h2 class="section-title">星光拍立得 · 精选瞬间</h2>
+          <p class="section-sub" id="polaroidProgress">正在加载专属配文拍立得...</p>
+          <div class="section-actions">
+            <button id="shufflePolaroidsBtn" class="btn-soft" type="button">✨ 随机换一批</button>
+            <button id="startSlideshowBtn" class="btn-soft" type="button">🎞 开启浪漫轮播</button>
+          </div>
+        </div>
+
+        <div class="fairy-string" aria-hidden="true"></div>
+        <div class="polaroid-wall" id="polaroidWall"></div>
+        <div class="load-more-wrap">
+          <button id="loadMorePolaroidsBtn" class="btn-outline" type="button">加载更多拍立得</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Christmas Cinema (51 Videos) -->
+    <section id="cinema" class="section cinema-section">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-en">CHRISTMAS WINTER CINEMA</p>
+          <h2 class="section-title">圣诞放映厅 · 心动影像</h2>
+          <p class="section-sub">共收录 <span id="cinemaCount">79</span> 段专属影像，播放视频时八音盒会自动为你静音</p>
+        </div>
+
+        <!-- Featured Theater Player -->
+        <div class="theater-frame">
+          <div class="theater-top-bar">
+            <span class="theater-dot"></span>
+            <span id="theaterTitle">正在放映：心动影像 #01</span>
+            <div class="theater-nav">
+              <button id="prevVideoBtn" class="mini-btn" type="button">← 上一段</button>
+              <button id="nextVideoBtn" class="mini-btn" type="button">下一段 →</button>
+              <button id="randomVideoBtn" class="mini-btn" type="button">🎲 随机播放</button>
+            </div>
+          </div>
+          <div class="theater-video-wrap">
+            <video id="featuredVideo" controls playsinline preload="metadata"></video>
+          </div>
+        </div>
+
+        <!-- Video Playlist Grid -->
+        <div class="video-grid" id="videoGrid"></div>
+        <div class="load-more-wrap">
+          <button id="loadMoreVideosBtn" class="btn-outline" type="button">加载更多影像</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Complete Winter Film Gallery (330 Photos) -->
+    <section id="gallery" class="section">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-en">WINTER MEMORY ARCHIVE</p>
+          <h2 class="section-title">冬日胶片馆 · 全部回忆</h2>
+          <p class="section-sub" id="galleryProgress">正在加载我们的回忆胶片...</p>
+
+          <div class="filter-bar" role="tablist" aria-label="照片筛选">
+            <button class="filter-pill active" data-filter="all" type="button">全部照片</button>
+            <button class="filter-pill" data-filter="portrait" type="button">竖屏定格</button>
+            <button class="filter-pill" data-filter="landscape" type="button">横屏风景</button>
+            <button class="filter-pill" data-filter="shuffle" type="button">🎲 随机漫步</button>
+          </div>
+        </div>
+
+        <div class="photo-grid" id="photoGrid"></div>
+        <div class="load-more-wrap">
+          <button id="loadMorePhotosBtn" class="btn-gold" type="button">加载更多回忆</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Interactive Gift Box & Christmas Love Letter -->
+    <section id="letter" class="section letter-section">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-en">A LETTER FOR FANFAN</p>
+          <h2 class="section-title">给翻翻的圣诞情书</h2>
+          <p class="section-sub">点击下方的圣诞礼盒，拆开藏在里面的悄悄话</p>
+        </div>
+
+        <div class="gift-box-stage" id="giftBoxStage">
+          <button id="giftBoxBtn" class="gift-box" type="button" aria-label="点击拆开圣诞情书礼盒">
+            <div class="gift-lid">
+              <div class="gift-bow"></div>
+            </div>
+            <div class="gift-body">
+              <div class="gift-ribbon-v"></div>
+              <div class="gift-ribbon-h"></div>
+            </div>
+            <span class="gift-tap-tip">轻点礼盒拆开情书 ✨</span>
+          </button>
+        </div>
+
+        <article class="love-letter-paper hidden" id="loveLetterPaper">
+          <div class="letter-stamp">❄ 2026.12.25</div>
+          <h3 class="letter-salutation">亲爱的翻翻（成景林）：</h3>
+          <div class="letter-body" id="letterBody">
+            <p>圣诞快乐呀，我的女孩。</p>
+            <p>
+              时间过得真快，仿佛昨天还是 <strong>2026 年立秋</strong>，风里还带着夏末的余温，
+              转眼我们已经一起走进了这个亮满圣诞灯火的冬天。这是我们在一起的第一个圣诞节，
+              很想把所有攒起来的喜欢，都认真地打包送给你。
+            </p>
+            <p>
+              整理这些照片和视频的时候，我又一次被你笑起来的样子戳中。原来和喜欢的人在一起，
+              哪怕只是很平常的一顿饭、一次散步、一张随手拍下的糊图，回头看时都会闪闪发光。
+            </p>
+            <p>
+              圣诞老人或许只会在平安夜出现一次，但我希望往后的每一个立秋、初雪、圣诞与日常，
+              我都一直在你身边。愿我的翻翻永远被偏爱、永远自由开心、永远眼底有星光。
+            </p>
+            <p>
+              冬天很冷，但抱紧你就会很暖。今年圣诞节，以及以后的无数个圣诞节，都要一直在一起。
+            </p>
+          </div>
+          <div class="letter-sign">
+            <p>永远偏爱你的那个人</p>
+            <p class="letter-date">2026 年圣诞 · 写给成景林</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 6: Wishing Star Wall -->
+    <section id="wishes" class="section wishes-section">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-en">CHRISTMAS WISHING STARS</p>
+          <h2 class="section-title">圣诞许愿星</h2>
+          <p class="section-sub">写下翻翻的圣诞心愿，挂在我们的星空里（会自动保存在浏览器中）</p>
+        </div>
+
+        <form id="wishForm" class="wish-form">
+          <input id="wishInput" type="text" maxlength="80" placeholder="写下一个想一起实现的愿望，比如：一起去看一场大雪..." required />
+          <button type="submit" class="btn-gold">✨ 挂上星愿</button>
+        </form>
+
+        <div class="wish-sky" id="wishSky"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="footer-script">Merry Christmas, 成景林 · 翻翻</p>
+      <p class="footer-meta">Since 2026年立秋 · Made with Love for Our First Christmas</p>
+    </div>
+  </footer>
+
+  <!-- Full-Screen Photo Lightbox -->
+  <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="照片大图预览">
+    <button id="lbClose" class="lb-close" type="button" aria-label="关闭">✕</button>
+    <button id="lbPrev" class="lb-nav lb-prev" type="button" aria-label="上一张">‹</button>
+    <button id="lbNext" class="lb-nav lb-next" type="button" aria-label="下一张">›</button>
+    <div class="lb-content">
+      <img id="lbImg" src="" alt="圣诞回忆照片" />
+      <div class="lb-bar">
+        <span id="lbCaption">冬日定格</span>
+        <div class="lb-controls">
+          <button id="lbSlideBtn" class="mini-btn" type="button">▶ 自动播放</button>
+          <a id="lbDownload" class="mini-btn" href="#" download>↓ 保存原图</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Music Library & Custom Music Drawer -->
+  <aside id="musicDrawer" class="music-drawer hidden" role="dialog" aria-label="音乐库与自定义音乐">
+    <div class="music-drawer-head">
+      <div>
+        <h3>🎵 圣诞音乐库</h3>
+        <small id="musicCountLabel">专属精选 4 首 + 内置八音盒 10 首</small>
+      </div>
+      <button id="musicDrawerClose" class="icon-btn" type="button" aria-label="关闭音乐库">✕</button>
+    </div>
+
+    <div class="music-now-box">
+      <div class="music-now-title" id="drawerNowPlaying">当前曲目：方大同 - 特别的人</div>
+      <div class="music-now-controls">
+        <button id="drawerPrevBtn" class="mini-btn" type="button" title="上一首">⏮</button>
+        <button id="drawerPlayBtn" class="mini-btn" type="button" title="播放/暂停">▶ 播放</button>
+        <button id="drawerNextBtn" class="mini-btn" type="button" title="下一首">⏭</button>
+        <button id="drawerLoopBtn" class="mini-btn" type="button" title="切换循环模式">🔁 列表</button>
+      </div>
+      <div class="music-vol-row">
+        <span>🔊</span>
+        <input id="musicVolumeSlider" type="range" min="0" max="1" step="0.05" value="0.7" aria-label="音量调节" />
+      </div>
+    </div>
+
+    <div class="music-custom-box">
+      <label class="music-upload-btn" for="customMusicFileInput">
+        <span>📁 导入本地音乐（MP3 / M4A / WAV）</span>
+        <small>可一次多选 · 自动保存在本地浏览器中</small>
+      </label>
+      <input id="customMusicFileInput" type="file" accept="audio/*,.mp3,.m4a,.wav,.ogg,.flac" multiple hidden />
+
+      <form id="customMusicUrlForm" class="music-url-form">
+        <input id="customMusicName" type="text" maxlength="40" placeholder="歌名（可选）" />
+        <input id="customMusicUrl" type="url" placeholder="或粘贴在线音频链接（.mp3 / .m4a）" required />
+        <button type="submit" class="mini-btn">➕ 添加</button>
+      </form>
+    </div>
+
+    <div class="music-track-list" id="musicTrackList"></div>
+  </aside>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" aria-live="polite"></div>
+
+  <script src="musicbox.js?v=3"></script>
+  <script src="snowplow.js?v=2"></script>
+  <script src="particle-tree.js?v=1"></script>
+  <script src="app.js?v=9"></script>
+</body>
+</html>
