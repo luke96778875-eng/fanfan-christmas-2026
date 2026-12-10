@@ -638,6 +638,21 @@
       if (e.key === 'ArrowLeft') $('lbPrev').click();
       if (e.key === 'ArrowRight') $('lbNext').click();
     });
+
+    // Touch swipe left/right support for mobile phones & tablets
+    let touchStartX = 0;
+    $('lightbox').addEventListener('touchstart', (e) => {
+      if (e.touches.length === 1) touchStartX = e.touches[0].clientX;
+    }, { passive: true });
+    $('lightbox').addEventListener('touchend', (e) => {
+      if (!touchStartX || !e.changedTouches.length) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      touchStartX = 0;
+      if (Math.abs(dx) > 48) {
+        if (dx > 0) $('lbPrev').click();
+        else $('lbNext').click();
+      }
+    }, { passive: true });
   }
 
   /* ==================== 9. Gift Box & Love Letter ==================== */

@@ -28,6 +28,7 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
@@ -35,8 +36,10 @@ body {
   background: radial-gradient(circle at 20% 10%, #1d1524 0%, var(--bg-deep) 45%, #070b14 100%);
   color: var(--text-main);
   min-height: 100vh;
-  overflow-x: hidden;
+  min-height: 100dvh;
+  overflow-x: clip;
   line-height: 1.75;
+  -webkit-tap-highlight-color: transparent;
 }
 
 #snowCanvas {
@@ -1847,10 +1850,28 @@ body.site-locked footer {
   to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
-/* ==================== Responsive ==================== */
+/* ==================== Responsive: Tablet, Phone Portrait & Phone Landscape ==================== */
+.mobile-nav-strip {
+  display: none;
+}
+
+@media (max-width: 1024px) {
+  .main-nav {
+    gap: 14px;
+  }
+  .polaroid-wall {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 26px 18px;
+  }
+}
+
 @media (max-width: 960px) {
+  .hero-section {
+    padding: 40px 0 64px;
+  }
   .hero-grid {
     grid-template-columns: 1fr;
+    gap: 32px;
     text-align: center;
   }
   .hero-desc {
@@ -1860,36 +1881,181 @@ body.site-locked footer {
   .hero-cta-row {
     justify-content: center;
   }
-  .polaroid-wall {
-    grid-template-columns: repeat(2, 1fr);
-  }
   .video-grid {
     grid-template-columns: repeat(2, 1fr);
   }
   .main-nav {
     display: none;
   }
+  .mobile-nav-strip {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 8px 4vw 10px;
+    border-top: 1px solid rgba(244, 201, 122, 0.1);
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .mobile-nav-strip::-webkit-scrollbar {
+    display: none;
+  }
+  .mobile-nav-strip a {
+    flex-shrink: 0;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: rgba(255, 250, 240, 0.06);
+    border: 1px solid rgba(244, 201, 122, 0.22);
+    color: var(--gold-bright);
+    font-size: 0.8rem;
+    text-decoration: none;
+    white-space: nowrap;
+  }
 }
 
 @media (max-width: 600px) {
   .hide-sm { display: none; }
+  .header-inner {
+    height: 58px;
+    gap: 8px;
+  }
+  .brand {
+    font-size: 0.98rem;
+  }
+  .section {
+    padding: 56px 0;
+    scroll-margin-top: 112px;
+  }
+  .hero-section {
+    padding: 30px 0 54px;
+    scroll-margin-top: 112px;
+  }
+  .envelope-card {
+    padding: 32px 20px;
+    max-height: 90dvh;
+    overflow-y: auto;
+  }
+  .love-timer-card {
+    padding: 20px 14px 16px;
+  }
+  .timer-grid {
+    gap: 6px;
+  }
   .polaroid-wall {
     grid-template-columns: repeat(2, 1fr);
-    gap: 14px;
+    gap: 24px 12px;
+  }
+  .polaroid-card {
+    padding: 8px 8px 16px;
+  }
+  .polaroid-caption {
+    font-size: 0.98rem;
+    margin-top: 8px;
   }
   .video-grid {
     grid-template-columns: 1fr;
   }
   .photo-grid {
     grid-template-columns: repeat(2, 1fr);
-    gap: 10px;
+    gap: 18px 10px;
   }
   .wish-form {
     flex-direction: column;
+  }
+  .pt-hud {
+    padding: 14px 14px 10px;
+    justify-content: center;
+    text-align: center;
+  }
+  .pt-legend {
+    gap: 10px;
+    font-size: 0.76rem;
+  }
+  .pt-stage {
+    height: clamp(350px, 54dvh, 460px);
+  }
+  .pt-pip {
+    width: 116px;
+    height: 88px;
+    right: 10px;
+    bottom: 10px;
+  }
+  .pt-controls {
+    padding: 12px 12px 16px;
+    gap: 8px;
+  }
+  .pt-controls .btn-gold,
+  .pt-controls .btn-outline,
+  .pt-controls .btn-soft {
+    width: 100%;
+    padding: 11px 16px;
+    font-size: 0.88rem;
+  }
+  .music-drawer {
+    left: 4vw;
+    right: 4vw;
+    top: 68px;
+    width: 92vw;
+    max-height: calc(100dvh - 84px);
+    padding: 16px 14px 14px;
+  }
+  .music-url-form {
+    grid-template-columns: 1fr;
   }
   .lb-nav {
     width: 38px;
     height: 48px;
     font-size: 1.5rem;
+  }
+  .lb-prev { left: 8px; }
+  .lb-next { right: 8px; }
+  .lb-bar {
+    justify-content: center;
+    text-align: center;
+    font-size: 0.84rem;
+  }
+}
+
+/* Phone Landscape Optimization (short viewport height) */
+@media (max-height: 520px) and (orientation: landscape) {
+  .header-inner {
+    height: 50px;
+  }
+  .envelope-card {
+    padding: 20px 24px;
+    max-height: 92dvh;
+    overflow-y: auto;
+  }
+  .envelope-title {
+    font-size: 1.6rem;
+  }
+  .envelope-nick {
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+  }
+  .envelope-sub {
+    font-size: 0.84rem;
+    margin-bottom: 12px;
+  }
+  .hero-section {
+    padding: 24px 0 42px;
+  }
+  .pt-stage {
+    height: 72dvh;
+  }
+  .pt-pip {
+    width: 120px;
+    height: 90px;
+  }
+  .theater-video-wrap,
+  .theater-video-wrap video {
+    max-height: 76dvh;
+  }
+  .lb-content img {
+    max-height: 70dvh;
+  }
+  .music-drawer {
+    top: 58px;
+    max-height: calc(100dvh - 68px);
   }
 }
